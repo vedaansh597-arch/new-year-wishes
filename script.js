@@ -36,52 +36,52 @@ const personalWishes = {
 
     "Palak": {
         dob: "15/02/2007",
-        wish: "Your personal New Year greeting goes here!"
+        wish: "Happy new year palak!I wish this year turns out to be better then the previous ones and you achieve alll your goals and this year fills your life with joy"
     },
 
     "Anaya": {
         dob: "20/03/2007",
-        wish: "Your personal New Year greeting goes here!"
+        wish: "Happy new year my granddaughter!May this year bring joy and happiness to your life and you get the things you desire in your life"
     },
 
     "Arshad": {
         dob: "25/04/2007",
-        wish: "Your personal New Year greeting goes here!"
+        wish: "Happy new year my bro!may you reach 1000 elo in chess and the suffering in your life ends and you enjoy this year at its best"
     },
 
     "Abhinav": {
         dob: "12/05/2007",
-        wish: "Your personal New Year greeting goes here!"
+        wish: "Happy new year teacher ! May this year brings you joy and your worklife balance gets better and you enjoy this year at iys absolute best"
     },
 
     "Ankur": {
         dob: "18/06/2007",
-        wish: "Your personal New Year greeting goes here!"
+        wish: "happy new year mama ! May 2027 bring you endless opportunities, unexpected happiness, and beautiful memories."
     },
 
     "Puja": {
         dob: "22/07/2007",
-        wish: "Your personal New Year greeting goes here!"
+        wish: "Happy new year massi! The best chapters of your life may still be waiting to be written. Make 2027 unforgettable"
     },
 
     "Manish": {
         dob: "30/08/2007",
-        wish: "Your personal New Year greeting goes here!"
+        wish: "Happy new year mausa ji! May this New Year fill your home with laughter, your heart with peace, and your life with countless blessings"
     },
 
     "Daksh": {
         dob: "14/09/2007",
-        wish: "Your personal New Year greeting goes here!"
+        wish: "happy new year bhaiya! May the coming year bring new opportunities, sweet moments, and success in everything you do."
     },
 
     "Komal": {
         dob: "19/10/2007",
-        wish: "Your personal New Year greeting goes here!"
+        wish: "Happy new year mami ji! Family is life's greatest blessing. Wishing you a year filled with love, togetherness, and happiness."
     },
 
     "Lakshdeep": {
         dob: "25/11/2007",
-        wish: "Your personal New Year greeting goes here!"
+        wish: "happy new year nana ji ! May God bless you  with strength, good health, and happiness throughout 2027"
     },
 
     "Aditya": {
@@ -99,12 +99,12 @@ const personalWishes = {
         wish: "Your personal New Year greeting goes here!"
     },
 
-    "Person19": {
+    "Akhlendra": {
         dob: "11/03/2008",
         wish: "Your personal New Year greeting goes here!"
     },
 
-    "Person20": {
+    "Tripta": {
         dob: "27/04/2008",
         wish: "Your personal New Year greeting goes here!"
     }
