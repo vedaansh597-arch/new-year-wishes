@@ -45,7 +45,7 @@ const personalWishes = {
     },
 
     "Arshad": {
-        dob: "25/04/2007",
+        dob: "6/052010",
         wish: "Happy new year my bro!may you reach 1000 elo in chess and the suffering in your life ends and you enjoy this year at its best"
     },
 
