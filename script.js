@@ -1,8 +1,8 @@
 
 
-// ===================================
+// ==========================================
 // PERSONALIZED NEW YEAR WISHES 2027
-// ===================================
+// ==========================================
 
 // DATABASE OF 19 PEOPLE
 
@@ -111,13 +111,379 @@ const personalWishes = {
 };
 
 
-// ===================================
+// ==========================================
+// REALISTIC CANVAS FIREWORKS ENGINE
+// ==========================================
+
+let canvas;
+let ctx;
+
+let fireworks = [];
+let particles = [];
+
+let animationRunning = false;
+let launchTimer = null;
+let launchCount = 0;
+
+
+// ==========================================
+// INITIALIZE CANVAS
+// ==========================================
+
+function initializeFireworks() {
+
+    canvas = document.getElementById("fireworksCanvas");
+
+    if (!canvas) {
+        console.error("Fireworks canvas not found in HTML!");
+        return false;
+    }
+
+    ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+        console.error("Canvas context unavailable!");
+        return false;
+    }
+
+    resizeCanvas();
+
+    window.addEventListener("resize", resizeCanvas);
+
+    return true;
+}
+
+
+// ==========================================
+// RESIZE CANVAS
+// ==========================================
+
+function resizeCanvas() {
+
+    if (!canvas || !ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+
+// ==========================================
+// FIREWORK COLORS
+// ==========================================
+
+const fireworkColors = [
+    "#ffd700",
+    "#00d9ff",
+    "#ff3b81",
+    "#a855f7",
+    "#ffffff",
+    "#ff8c00",
+    "#ff4d4d"
+];
+
+
+// ==========================================
+// CREATE ROCKET
+// ==========================================
+
+function createFirework() {
+
+    const x = Math.random() * window.innerWidth;
+
+    const targetY =
+        window.innerHeight * (0.15 + Math.random() * 0.4);
+
+    const color =
+        fireworkColors[
+            Math.floor(Math.random() * fireworkColors.length)
+        ];
+
+    fireworks.push({
+
+        x: x,
+        y: window.innerHeight + 10,
+
+        targetY: targetY,
+
+        speed: 7 + Math.random() * 3,
+
+        color: color,
+
+        trail: []
+
+    });
+
+}
+
+
+// ==========================================
+// CREATE EXPLOSION
+// ==========================================
+
+function explode(x, y, color) {
+
+    const count = 100;
+
+    for (let i = 0; i < count; i++) {
+
+        const angle = (Math.PI * 2 * i) / count;
+
+        const speed = 1.5 + Math.random() * 5;
+
+        particles.push({
+
+            x: x,
+            y: y,
+
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+
+            alpha: 1,
+
+            decay: 0.008 + Math.random() * 0.012,
+
+            color: color,
+
+            radius: 1.5 + Math.random() * 2,
+
+            gravity: 0.045
+
+        });
+
+    }
+
+}
+
+
+// ==========================================
+// DRAW ROCKET AND TRAIL
+// ==========================================
+
+function drawRocket(rocket) {
+
+    rocket.trail.push({
+        x: rocket.x,
+        y: rocket.y
+    });
+
+    if (rocket.trail.length > 12) {
+        rocket.trail.shift();
+    }
+
+    ctx.beginPath();
+
+    rocket.trail.forEach((point, index) => {
+
+        if (index === 0) {
+            ctx.moveTo(point.x, point.y);
+        } else {
+            ctx.lineTo(point.x, point.y);
+        }
+
+    });
+
+    ctx.strokeStyle = rocket.color;
+    ctx.lineWidth = 2;
+
+    ctx.shadowBlur = 15;
+    ctx.shadowColor = rocket.color;
+
+    ctx.stroke();
+
+    ctx.shadowBlur = 0;
+
+    ctx.beginPath();
+
+    ctx.arc(rocket.x, rocket.y, 3, 0, Math.PI * 2);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+
+}
+
+
+// ==========================================
+// DRAW EXPLOSION PARTICLES
+// ==========================================
+
+function drawParticles() {
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+
+        const particle = particles[i];
+
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+
+        particle.vy += particle.gravity;
+
+        particle.vx *= 0.99;
+        particle.vy *= 0.99;
+
+        particle.alpha -= particle.decay;
+
+        if (particle.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+        }
+
+        ctx.globalAlpha = particle.alpha;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            particle.x,
+            particle.y,
+            particle.radius,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = particle.color;
+
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = particle.color;
+
+        ctx.fill();
+
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+}
+
+
+// ==========================================
+// ANIMATION ENGINE
+// ==========================================
+
+function animateFireworks() {
+
+    if (!animationRunning) return;
+
+    ctx.fillStyle = "rgba(0, 0, 0, 0.18)";
+
+    ctx.fillRect(
+        0,
+        0,
+        window.innerWidth,
+        window.innerHeight
+    );
+
+
+    // Move rockets
+
+    for (let i = fireworks.length - 1; i >= 0; i--) {
+
+        const rocket = fireworks[i];
+
+        rocket.y -= rocket.speed;
+
+        drawRocket(rocket);
+
+        if (rocket.y <= rocket.targetY) {
+
+            explode(
+                rocket.x,
+                rocket.y,
+                rocket.color
+            );
+
+            fireworks.splice(i, 1);
+
+        }
+
+    }
+
+
+    // Draw particles
+
+    drawParticles();
+
+
+    // Continue animation
+
+    if (fireworks.length > 0 || particles.length > 0) {
+
+        requestAnimationFrame(animateFireworks);
+
+    } else {
+
+        animationRunning = false;
+
+        ctx.clearRect(
+            0,
+            0,
+            window.innerWidth,
+            window.innerHeight
+        );
+
+    }
+
+}
+
+
+// ==========================================
+// LAUNCH FIREWORKS
+// ==========================================
+
+function launchFireworks() {
+
+    if (!canvas || !ctx) {
+        console.error("Fireworks engine is not initialized!");
+        return;
+    }
+
+    if (!animationRunning) {
+
+        animationRunning = true;
+
+        animateFireworks();
+
+    }
+
+    // Stop any previous launch sequence
+
+    if (launchTimer) {
+        clearInterval(launchTimer);
+    }
+
+    launchCount = 0;
+
+    launchTimer = setInterval(() => {
+
+        createFirework();
+
+        launchCount++;
+
+        if (launchCount >= 15) {
+
+            clearInterval(launchTimer);
+            launchTimer = null;
+
+        }
+
+    }, 350);
+
+}
+
+
+// ==========================================
 // REVEAL MY WISH FUNCTION
-// ===================================
+// ==========================================
 
 document.addEventListener("DOMContentLoaded", function () {
 
     console.log("JavaScript connected successfully!");
+
+    // Initialize fireworks
+
+    initializeFireworks();
 
     // Get HTML elements
 
@@ -126,38 +492,33 @@ document.addEventListener("DOMContentLoaded", function () {
     const dobInput = document.getElementById("dob");
     const greetingDisplay = document.getElementById("wishMessage");
 
-    // Check whether all HTML elements exist
+    // Check HTML connections
 
     if (!wishForm || !nameInput || !dobInput || !greetingDisplay) {
 
         console.error("Required HTML elements not found!");
 
         return;
+
     }
 
 
-    // ===================================
+    // ==========================================
     // FORM SUBMISSION
-    // ===================================
+    // ==========================================
 
     wishForm.addEventListener("submit", function (event) {
-
-        // Prevent page refresh
 
         event.preventDefault();
 
         console.log("Form submitted successfully!");
-
 
         // Get entered details
 
         const enteredName = nameInput.value.trim().toLowerCase();
         const enteredDOB = dobInput.value;
 
-
-        // ===================================
-        // CHECK EMPTY INPUTS
-        // ===================================
+        // Check empty inputs
 
         if (!enteredName || !enteredDOB) {
 
@@ -165,12 +526,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Please enter both your name and date of birth.";
 
             return;
+
         }
 
 
-        // ===================================
-        // FIND MATCHING NAME
-        // ===================================
+        // Find matching name
 
         const matchedName = Object.keys(personalWishes).find(function (name) {
 
@@ -179,9 +539,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
-        // ===================================
-        // CHECK WHETHER NAME EXISTS
-        // ===================================
+        // Check whether name exists
 
         if (!matchedName) {
 
@@ -189,6 +547,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Sorry! Name not found. Please check your name.";
 
             return;
+
         }
 
 
@@ -197,21 +556,16 @@ document.addEventListener("DOMContentLoaded", function () {
         const person = personalWishes[matchedName];
 
 
-        // ===================================
-        // FORMAT DATE
-        // ===================================
-
-        // HTML date format: YYYY-MM-DD
-        // Database format: DD/MM/YYYY
+        // Format date
 
         const [year, month, day] = enteredDOB.split("-");
 
         const formattedDOB = `${day}/${month}/${year}`;
 
 
-        // ===================================
+        // ==========================================
         // CHECK DATE OF BIRTH
-        // ===================================
+        // ==========================================
 
         if (person.dob === formattedDOB) {
 
@@ -219,26 +573,13 @@ document.addEventListener("DOMContentLoaded", function () {
 
             greetingDisplay.textContent = person.wish;
 
+            // Launch realistic fireworks
 
-            // Launch fireworks if function exists
-
-            if (typeof window.launchFireworks === "function") {
-
-                window.launchFireworks();
-
-            } else {
-
-                console.warn("Fireworks function was not found!");
-
-            }
+            launchFireworks();
 
             console.log("Personalized wish displayed successfully!");
 
-        }
-
-        else {
-
-            // Display incorrect DOB message
+        } else {
 
             greetingDisplay.textContent =
                 "Sorry! Date of birth does not match. Please try again.";
@@ -252,13 +593,9 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
-// ===================================
+// ==========================================
 // END OF JAVASCRIPT
-// ===================================
-
-
-
-
+// ==========================================
 
 
 
