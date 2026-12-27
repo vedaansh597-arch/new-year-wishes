@@ -73,6 +73,7 @@
 
     <script>
        
+
 function launchFireworks() {
 
     const container = document.createElement("div");
@@ -90,39 +91,70 @@ function launchFireworks() {
         "#ff8c00"
     ];
 
+    // Create multiple explosions
+
     for (let i = 0; i < 18; i++) {
 
         setTimeout(() => {
 
-            const firework = document.createElement("div");
-
-            firework.className = "firework";
-
-            const side = Math.random() < 0.5 ? 10 : 90;
-
-            firework.style.left = side + "%";
-
-            firework.style.top =
-                (15 + Math.random() * 65) + "%";
+            const x = 10 + Math.random() * 80;
+            const y = 10 + Math.random() * 65;
 
             const color =
                 colors[Math.floor(Math.random() * colors.length)];
 
-            firework.style.color = color;
+            // Create explosion centre
 
-            container.appendChild(firework);
+            const burst = document.createElement("div");
 
-        }, i * 220);
+            burst.className = "firework";
+
+            burst.style.left = x + "%";
+            burst.style.top = y + "%";
+            burst.style.color = color;
+
+            container.appendChild(burst);
+
+            // Create individual particles
+
+            for (let j = 0; j < 60; j++) {
+
+                const particle = document.createElement("span");
+
+                particle.className = "particle";
+
+                particle.style.setProperty("--angle", (j * 6) + "deg");
+
+                particle.style.setProperty(
+                    "--distance",
+                    (100 + Math.random() * 100) + "px"
+                );
+
+                particle.style.backgroundColor = color;
+
+                burst.appendChild(particle);
+
+            }
+
+            // Remove individual explosion
+
+            setTimeout(() => burst.remove(), 2200);
+
+        }, i * 250);
 
     }
+
+    // Remove fireworks container
 
     setTimeout(() => {
 
         container.remove();
 
-    }, 6500);
+    }, 7500);
 
 }
+
+
 
 
                    
