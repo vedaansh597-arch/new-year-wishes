@@ -1,5 +1,4 @@
 
-
 // ==========================================
 // PERSONALIZED NEW YEAR WISHES 2027
 // ==========================================
@@ -429,7 +428,7 @@ function animateFireworks() {
 
 
 // ==========================================
-// LAUNCH FIREWORKS
+// LAUNCH FIREWORKS - FIXED
 // ==========================================
 
 function launchFireworks() {
@@ -439,21 +438,30 @@ function launchFireworks() {
         return;
     }
 
-    if (!animationRunning) {
-
-        animationRunning = true;
-
-        animateFireworks();
-
-    }
-
     // Stop any previous launch sequence
 
     if (launchTimer) {
         clearInterval(launchTimer);
+        launchTimer = null;
     }
 
     launchCount = 0;
+
+    // CREATE FIRST ROCKET IMMEDIATELY
+
+    createFirework();
+
+    // START ANIMATION AFTER CREATING ROCKET
+
+    if (!animationRunning) {
+
+        animationRunning = true;
+
+        requestAnimationFrame(animateFireworks);
+
+    }
+
+    // Launch remaining rockets
 
     launchTimer = setInterval(() => {
 
@@ -461,7 +469,7 @@ function launchFireworks() {
 
         launchCount++;
 
-        if (launchCount >= 15) {
+        if (launchCount >= 14) {
 
             clearInterval(launchTimer);
             launchTimer = null;
@@ -573,7 +581,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             greetingDisplay.textContent = person.wish;
 
-            // Launch realistic fireworks
+            // Launch fireworks immediately
 
             launchFireworks();
 
@@ -596,9 +604,3 @@ document.addEventListener("DOMContentLoaded", function () {
 // ==========================================
 // END OF JAVASCRIPT
 // ==========================================
-
-
-
-// ===================================
-// END OF JAVASCRIPT
-// ===================================
