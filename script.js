@@ -1,11 +1,9 @@
 
-
-
 // ===================================
 // PERSONALIZED NEW YEAR WISHES 2027
 // ===================================
 
-// Database of 20 people
+// DATABASE OF 20 PEOPLE
 
 const personalWishes = {
 
@@ -118,31 +116,27 @@ const personalWishes = {
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    console.log("JavaScript connected successfully!");
+
     // Get HTML elements
+
+    const wishForm = document.getElementById("wishForm");
 
     const nameInput = document.getElementById("name");
 
     const dobInput = document.getElementById("dob");
 
-    const revealButton = document.getElementById("revealBtn");
-
     const greetingDisplay = document.getElementById("wishMessage");
 
-    const wishForm = document.getElementById("wishForm");
 
+    // Check HTML connections
 
-    // Check whether all HTML elements exist
+    if (!wishForm || !nameInput || !dobInput || !greetingDisplay) {
 
-    if (
-        !nameInput ||
-        !dobInput ||
-        !revealButton ||
-        !greetingDisplay ||
-        !wishForm
-    ) {
-        console.error("Required HTML elements were not found!");
+        console.error("Required HTML elements not found!");
 
         return;
+
     }
 
 
@@ -157,82 +151,115 @@ document.addEventListener("DOMContentLoaded", function () {
         event.preventDefault();
 
 
+        console.log("Form submitted successfully!");
+
+
         // Get entered details
 
-        const enteredName = nameInput.value.trim();
+        const enteredName = nameInput.value.trim().toLowerCase();
 
         const enteredDOB = dobInput.value;
-
-
-        // ===================================
-        // FORMAT DATE
-        // ===================================
-
-        // HTML date input returns YYYY-MM-DD
-        // Convert it into DD/MM/YYYY
-
-        const formattedDOB = enteredDOB
-            .split("-")
-            .reverse()
-            .join("/");
 
 
         // ===================================
         // FIND MATCHING NAME
         // ===================================
 
-        // Case-insensitive name matching
-
         const matchedName = Object.keys(personalWishes).find(
 
-            name => name.toLowerCase() === enteredName.toLowerCase()
+            function (name) {
+
+                return name.toLowerCase() === enteredName;
+
+            }
 
         );
 
 
-        // Get matching person's information
+        // ===================================
+        // CHECK WHETHER NAME EXISTS
+        // ===================================
+
+        if (!matchedName) {
+
+            greetingDisplay.textContent =
+                "Sorry! Name not found. Please check your name.";
+
+            return;
+
+        }
+
+
+        // Get person's information
 
         const person = personalWishes[matchedName];
 
 
         // ===================================
-        // CHECK NAME AND DATE OF BIRTH
+        // FORMAT DATE
         // ===================================
 
-        if (person && person.dob === formattedDOB) {
+        // HTML date format: YYYY-MM-DD
+        // Database format: DD/MM/YYYY
 
-            // Display personalized greeting
+        const dateParts = enteredDOB.split("-");
+
+        const formattedDOB =
+            dateParts[2] + "/" +
+            dateParts[1] + "/" +
+            dateParts[0];
+
+
+        // ===================================
+        // CHECK DATE OF BIRTH
+        // ===================================
+
+        if (person.dob === formattedDOB) {
+
+
+            // Display personalized wish
 
             greetingDisplay.textContent = person.wish;
 
 
             // Launch fireworks
 
-            launchFireworks();
+            if (typeof launchFireworks === "function") {
+
+                launchFireworks();
+
+            }
 
 
-            // Console message
-
-            console.log("Personalized wish successfully displayed!");
+            console.log("Personalized wish displayed successfully!");
 
 
         }
 
         else {
 
-            // Display error message
+
+            // Display incorrect DOB message
 
             greetingDisplay.textContent =
-                "Sorry! No matching personalized greeting found. Please check your details.";
+                "Sorry! Date of birth does not match. Please try again.";
 
 
-            console.log("No matching person found.");
+            console.log("Date of birth mismatch!");
 
         }
 
     });
 
 });
+
+
+// ===================================
+// END OF JAVASCRIPT
+// ===================================
+
+
+
 
 
 // ===================================
