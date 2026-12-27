@@ -1,10 +1,10 @@
 
 
 
-// ==========================================
-// HAPPY NEW YEAR 2027
-// PREMIUM BLUE DESIGN
-// ==========================================
+/* ==========================================
+   HAPPY NEW YEAR 2027
+   PREMIUM BLUE DESIGN + FIREWORKS
+========================================== */
 
 /* GLOBAL SETTINGS */
 
@@ -291,6 +291,64 @@ h2 {
 
 
 /* ==========================================
+   FIREWORKS ANIMATION
+========================================== */
+
+.fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+    overflow: hidden;
+
+    z-index: 10;
+}
+
+.firework {
+    position: absolute;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    animation: fireworkBurst 1.5s ease-out forwards;
+
+    box-shadow:
+        0 -35px #ffd36e,
+        25px -25px #ffffff,
+        35px 0 #42caff,
+        25px 25px #ffd36e,
+        0 35px #ffffff,
+        -25px 25px #42caff,
+        -35px 0 #ffd36e,
+        -25px -25px #ffffff;
+}
+
+@keyframes fireworkBurst {
+
+    0% {
+        transform: scale(0.2);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+}
+
+
+/* ==========================================
    MOBILE RESPONSIVENESS
 ========================================== */
 
@@ -319,21 +377,20 @@ h2 {
         padding: 25px 22px;
     }
 
-   #wishForm input[type="text"],
-#wishForm input[type="date"] {
-    width: 100%;
-    height: 48px;
-    font-size: 15px;
-    padding: 10px 14px;
-    box-sizing: border-box;
-    min-width: 0;
-}
+    #wishForm input[type="text"],
+    #wishForm input[type="date"] {
+        width: 100%;
+        height: 48px;
+        font-size: 15px;
+        padding: 10px 14px;
+        box-sizing: border-box;
+        min-width: 0;
+    }
 
-/* Specifically adjust the DOB field */
-#wishForm input[type="date"] {
-    appearance: none;
-    -webkit-appearance: none;
-}
+    #wishForm input[type="date"] {
+        appearance: none;
+        -webkit-appearance: none;
+    }
 
     #wishForm button {
         width: 100%;
@@ -352,3 +409,4 @@ h2 {
 /* ==========================================
    END OF STYLESHEET
 ========================================== */
+
