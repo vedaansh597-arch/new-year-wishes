@@ -36,42 +36,42 @@ const personalWishes = {
 
     "Palak": {
         dob: "15/02/2007",
-        wish: "Happy new year palak!I wish this year turns out to be better then the previous ones and you achieve alll your goals and this year fills your life with joy"
+        wish: "Happy new year palak! I wish this year turns out to be better than the previous ones and you achieve all your goals and this year fills your life with joy."
     },
 
     "Anaya": {
         dob: "20/03/2007",
-        wish: "Happy new year my granddaughter!May this year bring joy and happiness to your life and you get the things you desire in your life"
+        wish: "Happy new year my granddaughter! May this year bring joy and happiness to your life and you get the things you desire in your life."
     },
 
     "Arshad": {
-        dob: "6/05/2010",
-        wish: "Happy new year my bro!may you reach 1000 elo in chess and the suffering in your life ends and you enjoy this year at its best"
+        dob: "06/05/2010",
+        wish: "Happy new year my bro! May you reach 1000 elo in chess and the suffering in your life ends and you enjoy this year at its best."
     },
 
     "Abhinav": {
         dob: "12/05/2007",
-        wish: "Happy new year teacher ! May this year brings you joy and your worklife balance gets better and you enjoy this year at iys absolute best"
+        wish: "Happy new year teacher! May this year bring you joy and your work-life balance gets better and you enjoy this year at its absolute best."
     },
 
     "Ankur": {
         dob: "18/06/2007",
-        wish: "happy new year mama ! May 2027 bring you endless opportunities, unexpected happiness, and beautiful memories."
+        wish: "Happy new year mama! May 2027 bring you endless opportunities, unexpected happiness, and beautiful memories."
     },
 
     "Puja": {
         dob: "22/07/2007",
-        wish: "Happy new year massi! The best chapters of your life may still be waiting to be written. Make 2027 unforgettable"
+        wish: "Happy new year massi! The best chapters of your life may still be waiting to be written. Make 2027 unforgettable."
     },
 
     "Manish": {
         dob: "30/08/2007",
-        wish: "Happy new year mausa ji! May this New Year fill your home with laughter, your heart with peace, and your life with countless blessings"
+        wish: "Happy new year mausa ji! May this New Year fill your home with laughter, your heart with peace, and your life with countless blessings."
     },
 
     "Daksh": {
         dob: "14/09/2007",
-        wish: "happy new year bhaiya! May the coming year bring new opportunities, sweet moments, and success in everything you do."
+        wish: "Happy new year bhaiya! May the coming year bring new opportunities, sweet moments, and success in everything you do."
     },
 
     "Komal": {
@@ -81,7 +81,7 @@ const personalWishes = {
 
     "Lakshdeep": {
         dob: "25/11/2007",
-        wish: "happy new year nana ji ! May God bless you  with strength, good health, and happiness throughout 2027"
+        wish: "Happy new year nana ji! May God bless you with strength, good health, and happiness throughout 2027."
     },
 
     "Aditya": {
@@ -118,6 +118,8 @@ const personalWishes = {
 
 document.addEventListener("DOMContentLoaded", function () {
 
+    // Get HTML elements
+
     const nameInput = document.getElementById("name");
 
     const dobInput = document.getElementById("dob");
@@ -126,16 +128,35 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const greetingDisplay = document.getElementById("wishMessage");
 
+    const wishForm = document.getElementById("wishForm");
 
-document.getElementById("wishForm").addEventListener("submit", function (event) {
 
-    event.preventDefault();
+    // Check whether all HTML elements exist
 
-    launchFireworks();
+    if (
+        !nameInput ||
+        !dobInput ||
+        !revealButton ||
+        !greetingDisplay ||
+        !wishForm
+    ) {
+        console.error("Required HTML elements were not found!");
 
-    // Your existing greeting code goes here
+        return;
+    }
 
-});
+
+    // ===================================
+    // FORM SUBMISSION
+    // ===================================
+
+    wishForm.addEventListener("submit", function (event) {
+
+        // Prevent page refresh
+
+        event.preventDefault();
+
+
         // Get entered details
 
         const enteredName = nameInput.value.trim();
@@ -143,24 +164,24 @@ document.getElementById("wishForm").addEventListener("submit", function (event) 
         const enteredDOB = dobInput.value;
 
 
-        // Check empty fields
+        // ===================================
+        // FORMAT DATE
+        // ===================================
 
-        if (enteredName === "" || enteredDOB === "") {
+        // HTML date input returns YYYY-MM-DD
+        // Convert it into DD/MM/YYYY
 
-            greetingDisplay.textContent =
-                "Please enter both your name and date of birth!";
-
-            return;
-
-        }
-
-
-        // Convert date into DD/MM/YYYY
-
-        const formattedDOB = enteredDOB.split("-").reverse().join("/");
+        const formattedDOB = enteredDOB
+            .split("-")
+            .reverse()
+            .join("/");
 
 
-        // Find matching name (case-insensitive)
+        // ===================================
+        // FIND MATCHING NAME
+        // ===================================
+
+        // Case-insensitive name matching
 
         const matchedName = Object.keys(personalWishes).find(
 
@@ -169,26 +190,51 @@ document.getElementById("wishForm").addEventListener("submit", function (event) 
         );
 
 
-        // Get person's information
+        // Get matching person's information
 
         const person = personalWishes[matchedName];
 
 
-        // Check name and date of birth
+        // ===================================
+        // CHECK NAME AND DATE OF BIRTH
+        // ===================================
 
         if (person && person.dob === formattedDOB) {
 
+            // Display personalized greeting
+
             greetingDisplay.textContent = person.wish;
+
+
+            // Launch fireworks
+
+            launchFireworks();
+
+
+            // Console message
+
+            console.log("Personalized wish successfully displayed!");
+
 
         }
 
         else {
 
+            // Display error message
+
             greetingDisplay.textContent =
                 "Sorry! No matching personalized greeting found. Please check your details.";
+
+
+            console.log("No matching person found.");
 
         }
 
     });
 
 });
+
+
+// ===================================
+// END OF JAVASCRIPT
+// ===================================
