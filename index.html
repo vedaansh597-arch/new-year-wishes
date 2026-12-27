@@ -20,6 +20,9 @@
 
 <body>
 
+    <!-- Fireworks Canvas -->
+    <canvas id="fireworksCanvas"></canvas>
+
     <!-- Welcome Section -->
 
     <h1>Happy New Year 2027!</h1>
@@ -69,101 +72,9 @@
     <div id="wishMessage"></div>
 
 
-    <!-- FIREWORKS JAVASCRIPT -->
-
-    <script>
-       
-
-function launchFireworks() {
-
-    const container = document.createElement("div");
-
-    container.className = "fireworks";
-
-    document.body.appendChild(container);
-
-    const colors = [
-        "#ffd700",
-        "#00d9ff",
-        "#ff3b81",
-        "#a855f7",
-        "#ffffff",
-        "#ff8c00"
-    ];
-
-    // Create multiple explosions
-
-    for (let i = 0; i < 18; i++) {
-
-        setTimeout(() => {
-
-            const x = 10 + Math.random() * 80;
-            const y = 10 + Math.random() * 65;
-
-            const color =
-                colors[Math.floor(Math.random() * colors.length)];
-
-            // Create explosion centre
-
-            const burst = document.createElement("div");
-
-            burst.className = "firework";
-
-            burst.style.left = x + "%";
-            burst.style.top = y + "%";
-            burst.style.color = color;
-
-            container.appendChild(burst);
-
-            // Create individual particles
-
-            for (let j = 0; j < 60; j++) {
-
-                const particle = document.createElement("span");
-
-                particle.className = "particle";
-
-                particle.style.setProperty("--angle", (j * 6) + "deg");
-
-                particle.style.setProperty(
-                    "--distance",
-                    (100 + Math.random() * 100) + "px"
-                );
-
-                particle.style.backgroundColor = color;
-
-                burst.appendChild(particle);
-
-            }
-
-            // Remove individual explosion
-
-            setTimeout(() => burst.remove(), 2200);
-
-        }, i * 250);
-
-    }
-
-    // Remove fireworks container
-
-    setTimeout(() => {
-
-        container.remove();
-
-    }, 7500);
-
-}
-
-
-
-
-                   
-    </script>
-
-
-    <!-- Your Existing JavaScript Connection -->
-
+    <!-- JavaScript Connection -->
     <script src="script.js"></script>
 
 </body>
 </html>
+
