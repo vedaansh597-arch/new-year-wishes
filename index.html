@@ -69,7 +69,44 @@
     <div id="wishMessage"></div>
 
 
-    <!-- JavaScript Connection -->
+    <!-- FIREWORKS JAVASCRIPT -->
+
+    <script>
+        function launchFireworks() {
+
+            const container = document.createElement("div");
+            container.className = "fireworks";
+
+            document.body.appendChild(container);
+
+            for (let i = 0; i < 12; i++) {
+
+                setTimeout(() => {
+
+                    const firework = document.createElement("div");
+                    firework.className = "firework";
+
+                    // Fireworks on both sides
+                    const side = Math.random() < 0.5 ? 8 : 92;
+
+                    firework.style.left = side + "%";
+
+                    firework.style.top =
+                        (15 + Math.random() * 65) + "%";
+
+                    container.appendChild(firework);
+
+                }, i * 250);
+            }
+
+            setTimeout(() => {
+                container.remove();
+            }, 5000);
+        }
+    </script>
+
+
+    <!-- Your Existing JavaScript Connection -->
 
     <script src="script.js"></script>
 
