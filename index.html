@@ -72,16 +72,58 @@
     <!-- FIREWORKS JAVASCRIPT -->
 
     <script>
-        function launchFireworks() {
+       
+function launchFireworks() {
 
-            const container = document.createElement("div");
-            container.className = "fireworks";
+    const container = document.createElement("div");
 
-            document.body.appendChild(container);
+    container.className = "fireworks";
 
-            for (let i = 0; i < 12; i++) {
+    document.body.appendChild(container);
 
-                setTimeout(() => {
+    const colors = [
+        "#ffd700",
+        "#00d9ff",
+        "#ff3b81",
+        "#a855f7",
+        "#ffffff",
+        "#ff8c00"
+    ];
+
+    for (let i = 0; i < 18; i++) {
+
+        setTimeout(() => {
+
+            const firework = document.createElement("div");
+
+            firework.className = "firework";
+
+            const side = Math.random() < 0.5 ? 10 : 90;
+
+            firework.style.left = side + "%";
+
+            firework.style.top =
+                (15 + Math.random() * 65) + "%";
+
+            const color =
+                colors[Math.floor(Math.random() * colors.length)];
+
+            firework.style.color = color;
+
+            container.appendChild(firework);
+
+        }, i * 220);
+
+    }
+
+    setTimeout(() => {
+
+        container.remove();
+
+    }, 6500);
+
+}
+
 
                     const firework = document.createElement("div");
                     firework.className = "firework";
