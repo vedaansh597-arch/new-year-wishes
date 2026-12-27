@@ -1,9 +1,10 @@
 
+
 // ===================================
 // PERSONALIZED NEW YEAR WISHES 2027
 // ===================================
 
-// DATABASE OF 20 PEOPLE
+// DATABASE OF 19 PEOPLE
 
 const personalWishes = {
 
@@ -44,7 +45,7 @@ const personalWishes = {
 
     "Arshad": {
         dob: "06/05/2010",
-        wish: "Happy new year my bro! May you reach 1000 elo in chess and the suffering in your life ends and you enjoy this year at its best."
+        wish: "Happy new year my bro! May you reach 1000 elo in chess and enjoy this year at its best."
     },
 
     "Abhinav": {
@@ -121,22 +122,17 @@ document.addEventListener("DOMContentLoaded", function () {
     // Get HTML elements
 
     const wishForm = document.getElementById("wishForm");
-
     const nameInput = document.getElementById("name");
-
     const dobInput = document.getElementById("dob");
-
     const greetingDisplay = document.getElementById("wishMessage");
 
-
-    // Check HTML connections
+    // Check whether all HTML elements exist
 
     if (!wishForm || !nameInput || !dobInput || !greetingDisplay) {
 
         console.error("Required HTML elements not found!");
 
         return;
-
     }
 
 
@@ -150,30 +146,37 @@ document.addEventListener("DOMContentLoaded", function () {
 
         event.preventDefault();
 
-
         console.log("Form submitted successfully!");
 
 
         // Get entered details
 
         const enteredName = nameInput.value.trim().toLowerCase();
-
         const enteredDOB = dobInput.value;
+
+
+        // ===================================
+        // CHECK EMPTY INPUTS
+        // ===================================
+
+        if (!enteredName || !enteredDOB) {
+
+            greetingDisplay.textContent =
+                "Please enter both your name and date of birth.";
+
+            return;
+        }
 
 
         // ===================================
         // FIND MATCHING NAME
         // ===================================
 
-        const matchedName = Object.keys(personalWishes).find(
+        const matchedName = Object.keys(personalWishes).find(function (name) {
 
-            function (name) {
+            return name.toLowerCase() === enteredName;
 
-                return name.toLowerCase() === enteredName;
-
-            }
-
-        );
+        });
 
 
         // ===================================
@@ -186,7 +189,6 @@ document.addEventListener("DOMContentLoaded", function () {
                 "Sorry! Name not found. Please check your name.";
 
             return;
-
         }
 
 
@@ -202,12 +204,9 @@ document.addEventListener("DOMContentLoaded", function () {
         // HTML date format: YYYY-MM-DD
         // Database format: DD/MM/YYYY
 
-        const dateParts = enteredDOB.split("-");
+        const [year, month, day] = enteredDOB.split("-");
 
-        const formattedDOB =
-            dateParts[2] + "/" +
-            dateParts[1] + "/" +
-            dateParts[0];
+        const formattedDOB = `${day}/${month}/${year}`;
 
 
         // ===================================
@@ -216,34 +215,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (person.dob === formattedDOB) {
 
-
             // Display personalized wish
 
             greetingDisplay.textContent = person.wish;
 
 
-            // Launch fireworks
+            // Launch fireworks if function exists
 
-            if (typeof launchFireworks === "function") {
+            if (typeof window.launchFireworks === "function") {
 
-                launchFireworks();
+                window.launchFireworks();
+
+            } else {
+
+                console.warn("Fireworks function was not found!");
 
             }
 
-
             console.log("Personalized wish displayed successfully!");
-
 
         }
 
         else {
 
-
             // Display incorrect DOB message
 
             greetingDisplay.textContent =
                 "Sorry! Date of birth does not match. Please try again.";
-
 
             console.log("Date of birth mismatch!");
 
@@ -257,6 +255,8 @@ document.addEventListener("DOMContentLoaded", function () {
 // ===================================
 // END OF JAVASCRIPT
 // ===================================
+
+
 
 
 
