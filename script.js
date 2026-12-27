@@ -127,10 +127,15 @@ document.addEventListener("DOMContentLoaded", function () {
     const greetingDisplay = document.getElementById("wishMessage");
 
 
-   document.getElementById("wishForm").addEventListener("submit", function (event) {
+document.getElementById("wishForm").addEventListener("submit", function (event) {
 
     event.preventDefault();
 
+    launchFireworks();
+
+    // Your existing greeting code goes here
+
+});
         // Get entered details
 
         const enteredName = nameInput.value.trim();
