@@ -23,22 +23,22 @@ const personalWishes = {
     },
 
     "Stupid": {
-        dob: "05/11/2007",
+        dob: "04/03/2010",
         wish: "Happy New Year Priya! Wishing you a wonderful year ahead! ✨"
     },
 
     "Dumbo": {
-        dob: "10/01/2007",
+        dob: "06/07/2008",
         wish: "Your personal New Year greeting goes here!"
     },
 
     "Palak": {
-        dob: "15/02/2007",
+        dob: "02/06/2007",
         wish: "Happy new year palak! I wish this year turns out to be better than the previous ones and you achieve all your goals and this year fills your life with joy."
     },
 
     "Anaya": {
-        dob: "20/03/2007",
+        dob: "28/06/2012",
         wish: "Happy new year my granddaughter! May this year bring joy and happiness to your life and you get the things you desire in your life."
     },
 
@@ -53,7 +53,7 @@ const personalWishes = {
     },
 
     "Ankur": {
-        dob: "18/06/2007",
+        dob: "21/06/2007",
         wish: "Happy new year mama! May 2027 bring you endless opportunities, unexpected happiness, and beautiful memories."
     },
 
@@ -68,7 +68,7 @@ const personalWishes = {
     },
 
     "Daksh": {
-        dob: "14/09/2007",
+        dob: "17/08/2008",
         wish: "Happy new year bhaiya! May the coming year bring new opportunities, sweet moments, and success in everything you do."
     },
 
@@ -78,22 +78,22 @@ const personalWishes = {
     },
 
     "Lakshdeep": {
-        dob: "25/11/2007",
+        dob: "23/10/2007",
         wish: "Happy new year nana ji! May God bless you with strength, good health, and happiness throughout 2027."
     },
 
     "Aditya": {
-        dob: "01/01/2000",
+        dob: "03/10/2000",
         wish: "Happy new year mere bhai! May the year ahead not just bring you new opportunities, but also the courage to turn your dreams into reality. Leave behind what weighs you down, carry forward what makes you stronger, and make every moment of 2027 worth remembering! 🎆"
     },
 
     "Vedant": {
-        dob: "16/01/2008",
+        dob: "28/08/20010",
         wish: "Happy new year mere bhai! May this year bring new happy moments in your life and don't worry much, this brother will always be by your side."
     },
 
     "Amber": {
-        dob: "21/02/2008",
+        dob: "27/03/2009",
         wish: "Your personal New Year greeting goes here!"
     },
 
