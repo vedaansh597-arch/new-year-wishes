@@ -13,7 +13,7 @@ const personalWishes = {
         dob: "20/04/1981",
         wish: "Happy New Year uncle! May this year be better than the previous years and bring new memories making this year memorable!"
     },
-  "Toddler": {
+ "Toddler": {
     dob: "04/03/2010",
     wish: ` Happy New year my lovely little cutey toddler sister! May this year help you get some brain and ease your pain that you have kept hidden behind that happy smile . I wish that every issue every discomfort that you have vanishes from your life and you be able to move on from your past mistakes . You leave behind the tears of regret and start this year with smile of happiness . 
 
