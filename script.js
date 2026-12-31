@@ -1,8 +1,3 @@
-// ==========================================
-// JAVASCRIPT CONNECTION TEST
-// ==========================================
-
-
 
 // ==========================================
 // PERSONALIZED NEW YEAR WISHES 2027
@@ -12,11 +7,6 @@
 
 const personalWishes = {
 
-    "Nitin": {
-        dob: "15/08/2007",
-        wish: "Happy New Year Nitin! May 2027 bring you endless happiness and success! 🎉"
-    },
-
     "Neha": {
         dob: "14/04/1983",
         wish: "Happy New Year mom! May your year be filled with beautiful memories! ❤️"
@@ -24,7 +14,7 @@ const personalWishes = {
 
     "Rahul": {
         dob: "20/04/1981",
-        wish: "Happy New Year uncle! May this year be better than the previous years!"
+        wish: "Happy New Year uncle! May this year be better than the previous years and bring new memories making this year memorable!"
     },
 
     "Stupid": {
@@ -32,14 +22,14 @@ const personalWishes = {
         wish: "Happy New Year Priya! Wishing you a wonderful year ahead! ✨"
     },
 
-    "Dumbo": {
+    "Dumbhead": {
         dob: "06/07/2008",
-        wish: "Your personal New Year greeting goes here!"
+        wish: " Happy new year dumbo! I wish this year brings more happiness to you then the previous one . May this become a memorable year for you and you may always remember this year and enjoy this year at its absolute best."
     },
 
     "Palak": {
         dob: "02/06/2007",
-        wish: "Happy new year palak! I wish this year turns out to be better than the previous ones and you achieve all your goals and this year fills your life with joy."
+        wish: "Happy new year cupcake! I wish this year turns out to be better than the previous ones and you achieve all your goals and this year fills your life with joy .I also wish that you score good marks in neet"
     },
 
     "Anaya": {
@@ -49,7 +39,7 @@ const personalWishes = {
 
     "Arshad": {
         dob: "06/05/2010",
-        wish: "Happy new year my bro! May you reach 1000 elo in chess and enjoy this year at its best."
+        wish: "Happy new year oryon ! May you reach 1000 elo in chess and enjoy this year at its best."
     },
 
     "Abhinav": {
@@ -94,7 +84,7 @@ const personalWishes = {
 
     "Amber": {
         dob: "27/03/2009",
-        wish: "Your personal New Year greeting goes here!"
+        wish: "Happy New Year my intellect friend! ✨ May 2027 bring you endless opportunities, exciting discoveries, and meaningful experiences. Keep questioning, keep learning, and never lose that brilliant mind of yours. May you achieve everything you aspire to and make this year truly unforgettable! ❤️"
     },
 
     "Tripta": {
