@@ -13,10 +13,10 @@ const personalWishes = {
         dob: "20/04/1981",
         wish: "Happy New Year uncle! May this year be better than the previous years and bring new memories making this year memorable!"
     },
-"Toddler": {
-    dob: "04/03/2010",
-    wish: " Happy New year my lovely little cutey toddler sister! May this year help you get some brain and ease your pain that you have kept hidden behind that happy smile . I wish that every issue every discomfort that you have vanishes from your life and you be able to move on from your past mistakes . You leave behind the tears of regret and start this year with smile of happiness .\n\nYou will be thinking why did ved made a whole website for this , well i wanted to make something worth remembering for the new year , i thought that im not good in crafting so i did what im good in coding .\n\nAt the end sis i wish you a very happy ne year and live your life at its best without any regret."
-},
+    "Toddler": {
+        dob: "04/03/2010",
+        wish: " Happy New year my lovely little cutey baby sister! May this year help you get some brain and ease your pain that you have kept hidden behind that happy smile . I wish that every issue every discomfort that you have vanishes from your life and you be able to move on from your past mistakes . You leave behind the tears of regret and start this year with smile of happiness .\n\nYou will be thinking why did ved made a whole website for this , well i wanted to make something worth remembering for the new year , i thought that im not good in crafting so i did what im good in coding .\n\nAt the end sis i wish you a very happy ne year and live your life at its best without any regret."
+    },
     "Dumbhead": {
         dob: "06/07/2008",
         wish: "Happy new year dumbo! I wish this year brings more happiness to you than the previous one. May this become a memorable year for you and you may always remember this year and enjoy it at its absolute best."
