@@ -13,12 +13,12 @@ const personalWishes = {
     },
 
     "Neha": {
-        dob: "23/08/2007",
+        dob: "14/04/1983",
         wish: "Happy New Year mom! May your year be filled with beautiful memories! ❤️"
     },
 
     "Rahul": {
-        dob: "12/04/2008",
+        dob: "20/04/1981",
         wish: "Happy New Year uncle! May this year be better than the previous years!"
     },
 
@@ -48,22 +48,22 @@ const personalWishes = {
     },
 
     "Abhinav": {
-        dob: "12/05/2007",
+        dob: "21/01/1989",
         wish: "Happy new year teacher! May this year bring you joy and your work-life balance gets better and you enjoy this year at its absolute best."
     },
 
     "Ankur": {
-        dob: "21/06/2007",
+        dob: "21/01/1989",
         wish: "Happy new year mama! May 2027 bring you endless opportunities, unexpected happiness, and beautiful memories."
     },
 
     "Puja": {
-        dob: "22/07/2007",
+        dob: "18/06/1980",
         wish: "Happy new year massi! The best chapters of your life may still be waiting to be written. Make 2027 unforgettable."
     },
 
     "Manish": {
-        dob: "30/08/2007",
+        dob: "16/12/1978",
         wish: "Happy new year mausa ji! May this New Year fill your home with laughter, your heart with peace, and your life with countless blessings."
     },
 
@@ -72,18 +72,14 @@ const personalWishes = {
         wish: "Happy new year bhaiya! May the coming year bring new opportunities, sweet moments, and success in everything you do."
     },
 
-    "Komal": {
-        dob: "19/10/2007",
-        wish: "Happy new year mami ji! Family is life's greatest blessing. Wishing you a year filled with love, togetherness, and happiness."
-    },
 
     "Lakshdeep": {
-        dob: "23/10/2007",
+        dob: "23/10/1955",
         wish: "Happy new year nana ji! May God bless you with strength, good health, and happiness throughout 2027."
     },
 
     "Aditya": {
-        dob: "03/10/2000",
+        dob: "03/10/2010",
         wish: "Happy new year mere bhai! May the year ahead not just bring you new opportunities, but also the courage to turn your dreams into reality. Leave behind what weighs you down, carry forward what makes you stronger, and make every moment of 2027 worth remembering! 🎆"
     },
 
@@ -97,15 +93,10 @@ const personalWishes = {
         wish: "Your personal New Year greeting goes here!"
     },
 
-    "Akhlendra": {
-        dob: "11/03/2008",
-        wish: "Your personal New Year greeting goes here!"
-    },
-
     "Tripta": {
-        dob: "27/04/2008",
-        wish: "Your personal New Year greeting goes here!"
-    }
+        dob: "03/05/1958",
+        wish: "❤️ Happy New Year 2027, Nani Maa! ❤️May this New Year bring you endless happiness, good health, peace and countless beautiful moments. Your love, blessings and affection mean the world to me. May God always keep you smiling and bless you with a long, healthy and joyful life. I am truly blessed to have you in my life
+Lots of love and warm wishes, Nani Maa! 🥰🙏❤️"
 
 };
 
