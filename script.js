@@ -1,4 +1,4 @@
-
+```javascript
 // ==========================================
 // PERSONALIZED NEW YEAR WISHES 2027
 // ==========================================
@@ -117,6 +117,38 @@ let launchCount = 0;
 
 
 // ==========================================
+// FIREWORKS AUDIO
+// ==========================================
+
+let fireworkSound;
+
+function initializeFireworkAudio() {
+
+    fireworkSound = document.getElementById("fireworkSound");
+
+    if (!fireworkSound) {
+        console.error("Fireworks audio not found!");
+        return;
+    }
+
+    fireworkSound.volume = 0.7;
+
+}
+
+function playFireworkSound() {
+
+    if (!fireworkSound) return;
+
+    fireworkSound.currentTime = 0;
+
+    fireworkSound.play().catch(error => {
+        console.log("Audio playback error:", error);
+    });
+
+}
+
+
+// ==========================================
 // INITIALIZE CANVAS
 // ==========================================
 
@@ -141,6 +173,7 @@ function initializeFireworks() {
     window.addEventListener("resize", resizeCanvas);
 
     return true;
+
 }
 
 
@@ -158,6 +191,7 @@ function resizeCanvas() {
     canvas.height = window.innerHeight * dpr;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
 }
 
 
@@ -476,7 +510,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
     console.log("JavaScript connected successfully!");
 
+    // Initialize fireworks and audio
+
     initializeFireworks();
+    initializeFireworkAudio();
 
     const wishForm = document.getElementById("wishForm");
     const nameInput = document.getElementById("name");
@@ -549,9 +586,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             greetingDisplay.textContent = person.wish;
 
-            // Fireworks launch on the same button press
+            // Launch fireworks and play audio together
 
             launchFireworks();
+            playFireworkSound();
 
             console.log("Personalized wish displayed successfully!");
 
@@ -572,3 +610,4 @@ document.addEventListener("DOMContentLoaded", function () {
 // ==========================================
 // END OF JAVASCRIPT
 // ==========================================
+```
