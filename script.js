@@ -93,13 +93,16 @@ const personalWishes = {
         wish: "Your personal New Year greeting goes here!"
     },
 
-    "Tripta": {
-        dob: "03/05/1958",
-        wish: "❤️ Happy New Year 2027, Nani Maa! ❤️May this New Year bring you endless happiness, good health, peace and countless beautiful moments. Your love, blessings and affection mean the world to me. May God always keep you smiling and bless you with a long, healthy and joyful life. I am truly blessed to have you in my life
-Lots of love and warm wishes, Nani Maa! 🥰🙏❤️"
+  "Tripta": {
+    dob: "03/05/1958",
+    wish: `❤️ Happy New Year 2027, Nani Maa! ❤️
 
-};
+May this New Year bring you endless happiness, good health, peace and countless beautiful moments.
 
+Your love, blessings and affection mean the world to me. May God always keep you smiling and bless you with a long, healthy and joyful life. I am truly blessed to have you in my life.
+
+Lots of love and warm wishes, Nani Maa! 🥰🙏❤️`
+},
 
 // ==========================================
 // REALISTIC CANVAS FIREWORKS ENGINE
