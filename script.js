@@ -1,9 +1,16 @@
+// ==========================================
+// JAVASCRIPT CONNECTION TEST
+// ==========================================
+
+alert("JavaScript is connected successfully!");
+console.log("SCRIPT FILE LOADED");
+
 
 // ==========================================
 // PERSONALIZED NEW YEAR WISHES 2027
 // ==========================================
 
-// DATABASE OF 19 PEOPLE
+// DATABASE OF 18 PEOPLE
 
 const personalWishes = {
 
@@ -72,7 +79,6 @@ const personalWishes = {
         wish: "Happy new year bhaiya! May the coming year bring new opportunities, sweet moments, and success in everything you do."
     },
 
-
     "Lakshdeep": {
         dob: "23/10/1955",
         wish: "Happy new year nana ji! May God bless you with strength, good health, and happiness throughout 2027."
@@ -93,7 +99,7 @@ const personalWishes = {
         wish: "Your personal New Year greeting goes here!"
     },
 
-      "Tripta": {
+    "Tripta": {
         dob: "03/05/1958",
         wish: `❤️ Happy New Year 2027, Nani Maa! ❤️
 
@@ -104,7 +110,8 @@ Your love, blessings and affection mean the world to me. May God always keep you
 Lots of love and warm wishes, Nani Maa! 🥰🙏❤️`
     }
 
-}; // CLOSE PERSONAL WISHES DATABASE
+};
+
 
 // ==========================================
 // REALISTIC CANVAS FIREWORKS ENGINE
@@ -424,7 +431,7 @@ function animateFireworks() {
 
 
 // ==========================================
-// LAUNCH FIREWORKS - FIXED
+// LAUNCH FIREWORKS
 // ==========================================
 
 function launchFireworks() {
@@ -434,8 +441,6 @@ function launchFireworks() {
         return;
     }
 
-    // Stop any previous launch sequence
-
     if (launchTimer) {
         clearInterval(launchTimer);
         launchTimer = null;
@@ -443,11 +448,9 @@ function launchFireworks() {
 
     launchCount = 0;
 
-    // CREATE FIRST ROCKET IMMEDIATELY
+    // First rocket launches immediately
 
     createFirework();
-
-    // START ANIMATION AFTER CREATING ROCKET
 
     if (!animationRunning) {
 
@@ -485,18 +488,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
     console.log("JavaScript connected successfully!");
 
-    // Initialize fireworks
-
     initializeFireworks();
-
-    // Get HTML elements
 
     const wishForm = document.getElementById("wishForm");
     const nameInput = document.getElementById("name");
     const dobInput = document.getElementById("dob");
     const greetingDisplay = document.getElementById("wishMessage");
-
-    // Check HTML connections
 
     if (!wishForm || !nameInput || !dobInput || !greetingDisplay) {
 
@@ -517,12 +514,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
         console.log("Form submitted successfully!");
 
-        // Get entered details
-
         const enteredName = nameInput.value.trim().toLowerCase();
         const enteredDOB = dobInput.value;
-
-        // Check empty inputs
 
         if (!enteredName || !enteredDOB) {
 
@@ -543,8 +536,6 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 
-        // Check whether name exists
-
         if (!matchedName) {
 
             greetingDisplay.textContent =
@@ -555,12 +546,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
 
-        // Get person's information
-
         const person = personalWishes[matchedName];
-
-
-        // Format date
 
         const [year, month, day] = enteredDOB.split("-");
 
@@ -573,11 +559,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (person.dob === formattedDOB) {
 
-            // Display personalized wish
-
             greetingDisplay.textContent = person.wish;
 
-            // Launch fireworks immediately
+            // Fireworks launch on the same button press
 
             launchFireworks();
 
