@@ -2,8 +2,6 @@
 // JAVASCRIPT CONNECTION TEST
 // ==========================================
 
-alert("JavaScript is connected successfully!");
-console.log("SCRIPT FILE LOADED");
 
 
 // ==========================================
